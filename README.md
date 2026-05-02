@@ -64,15 +64,4 @@ Just type a number and press enter:
 
 ---
 
-## Author
-
-Abel Getachew
-
-```
-
----
-
-If you want, I can also:
-- :contentReference[oaicite:0]{index=0}
-- or :contentReference[oaicite:1]{index=1}
-```
+## Author: Abel Getachew
