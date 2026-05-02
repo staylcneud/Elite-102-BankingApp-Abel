@@ -1,69 +1,63 @@
-from account_logic import create_account, get_account_balance, update_balance, list_accounts, get_history
+from account_logic import *
 
-def display_welcome():
-    print("\n==============================")
-    print(" Welcome to PyBank System")
-    print("==============================")
-
-def show_main_menu():
-    print("\n1. Create Account")
+def menu():
+    print("\n===== PYBANK MENU =====")
+    print("1. Create Account")
     print("2. Deposit")
     print("3. Withdraw")
-    print("4. Check Balance")
-    print("5. List Accounts")
-    print("6. Transaction History")
+    print("4. Balance")
+    print("5. Transfer")
+    print("6. List Accounts")
+    print("7. History")
     print("0. Exit")
 
-def get_int(prompt):
-    val = input(prompt)
-    if not val.isdigit():
-        print("Invalid number.")
-        return None
-    return int(val)
-
-def handle_create():
+# ---------------- CREATE ----------------
+def create():
     name = input("Name: ")
-    try:
-        amt = float(input("Initial Deposit: "))
-        acc_id = create_account(name, amt)
-        print(f"Account created. ID: {acc_id}")
-    except:
-        print("Invalid input.")
+    pin = input("PIN: ")
+    amount = float(input("Initial deposit: "))
+    acc_id = create_account(name, pin, amount)
+    print("Account created. ID:", acc_id)
 
-def handle_deposit():
-    acc_id = get_int("Account ID: ")
-    if acc_id:
-        try:
-            amt = float(input("Amount: "))
-            success, msg = update_balance(acc_id, amt, 'deposit')
-            print(msg)
-        except:
-            print("Invalid amount.")
+# ---------------- DEPOSIT ----------------
+def deposit():
+    acc = int(input("Account ID: "))
+    pin = input("PIN: ")
+    amount = float(input("Amount: "))
+    success, msg = update_balance(acc, amount, pin, "deposit")
+    print(msg)
 
-def handle_withdraw():
-    acc_id = get_int("Account ID: ")
-    if acc_id:
-        try:
-            amt = float(input("Amount: "))
-            success, msg = update_balance(acc_id, -amt, 'withdraw')
-            print(msg)
-        except:
-            print("Invalid amount.")
+# ---------------- WITHDRAW ----------------
+def withdraw():
+    acc = int(input("Account ID: "))
+    pin = input("PIN: ")
+    amount = float(input("Amount: "))
+    success, msg = update_balance(acc, -amount, pin, "withdraw")
+    print(msg)
 
-def handle_balance():
-    acc_id = get_int("Account ID: ")
-    if acc_id:
-        bal = get_account_balance(acc_id)
-        print(f"Balance: ${bal:.2f}" if bal else "Not found.")
+# ---------------- BALANCE ----------------
+def balance():
+    acc = int(input("Account ID: "))
+    result = get_balance(acc)
+    print("Balance:", result)
 
-def handle_list():
-    accounts = list_accounts()
-    for acc in accounts:
-        print(f"ID:{acc[0]} | {acc[1]} | ${acc[2]:.2f}")
+# ---------------- TRANSFER ----------------
+def transfer_money():
+    sender = int(input("Sender ID: "))
+    receiver = int(input("Receiver ID: "))
+    pin = input("PIN: ")
+    amount = float(input("Amount: "))
 
-def handle_history():
-    acc_id = get_int("Account ID: ")
-    if acc_id:
-        history = get_history(acc_id)
-        for h in history:
-            print(h)
+    success, msg = transfer(sender, receiver, amount, pin)
+    print(msg)
+
+# ---------------- LIST ----------------
+def list_all():
+    for acc in list_accounts():
+        print(acc)
+
+# ---------------- HISTORY ----------------
+def history():
+    acc = int(input("Account ID: "))
+    for h in get_history(acc):
+        print(h)
